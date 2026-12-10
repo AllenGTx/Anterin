@@ -4414,11 +4414,11 @@
                             <div class="time-input-pair" style="margin-top:0; margin-bottom:12px;">
                                 <div class="date-input-wrap" style="margin-bottom:0;">
                                     <label><i class="fa-solid fa-clock" style="color:var(--gold);"></i> Jam Ambil</label>
-                                    <input type="time" id="detailStartTime" value="08:00" onchange="calcDetailPrice()">
+                                    <input type="time" id="detailStartTime" value="08:00" min="08:00" max="12:00" onchange="calcDetailPrice()">
                                 </div>
                                 <div class="date-input-wrap" style="margin-bottom:0;">
                                     <label><i class="fa-solid fa-clock-rotate-left" style="color:var(--gold);"></i> Jam Selesai</label>
-                                    <input type="time" id="detailEndTime" value="20:00" onchange="calcDetailPrice()">
+                                    <input type="time" id="detailEndTime" value="12:00" min="08:00" max="12:00" onchange="calcDetailPrice()">
                                 </div>
                             </div>
                             <div id="detailDurationNotice" style="display:none; margin-bottom:12px;"></div>
@@ -5589,6 +5589,12 @@
                 alert('Harap tentukan tanggal mulai dan tanggal selesai sewa.');
                 return;
             }
+            const sTime = document.getElementById('detailStartTime')?.value || '08:00';
+            const eTime = document.getElementById('detailEndTime')?.value || '12:00';
+            if (sTime < '08:00' || sTime > '12:00' || eTime < '08:00' || eTime > '12:00') {
+                alert('⚠️ Jam operasional rental hanya tersedia pukul 08:00 pagi hingga 12:00 siang.');
+                return;
+            }
             calcDetailPrice();
 
             if (currentDetailServiceMode === 'driver') {
@@ -6123,7 +6129,7 @@
             modal.classList.add('open');
         }
 
-        function updateGpsMapFrame(lat, lng) {
+        function updateGpsMapFrame(lat, lng, updatedAt) {
             const frame = document.getElementById('gpsGoogleMapFrame');
             const link = document.getElementById('gpsExternalMapLink');
             const coords = document.getElementById('gpsCoordsText');
@@ -6131,18 +6137,72 @@
             const lngStr = Number(lng).toFixed(6);
             if (frame) frame.src = `https://maps.google.com/maps?q=${latStr},${lngStr}&z=15&output=embed`;
             if (link) link.href = `https://www.google.com/maps?q=${latStr},${lngStr}`;
-            if (coords) coords.innerHTML = `<i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> GPS Terakhir: ${latStr}, ${lngStr} (Live Device Sync)`;
+            const timeLabel = updatedAt ? ` • Update: ${updatedAt}` : ' (Live Device Sync)';
+            if (coords) coords.innerHTML = `<i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> GPS Perental: ${latStr}, ${lngStr}${timeLabel}`;
         }
 
         function refreshMitraGpsLocation() {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    pos => updateGpsMapFrame(pos.coords.latitude, pos.coords.longitude),
-                    () => updateGpsMapFrame(-6.9932 + (Math.random() - 0.5) * 0.008, 110.4203 + (Math.random() - 0.5) * 0.008),
-                    { enableHighAccuracy: true, timeout: 5000 }
-                );
+            const b = bookingHistory.find(item => (item.id || item.bookingCode) === currentGpsBookingKey);
+            if (!b) return;
+            if (firebaseReady && fbDb && b.id) {
+                fbDb.collection('bookings').doc(b.id).get().then(doc => {
+                    if (doc.exists) {
+                        const data = doc.data();
+                        if (data.gpsLat && data.gpsLng) {
+                            b.gpsLat = data.gpsLat;
+                            b.gpsLng = data.gpsLng;
+                            b.gpsUpdatedAt = data.gpsUpdatedAt || new Date().toLocaleTimeString('id-ID');
+                            updateGpsMapFrame(b.gpsLat, b.gpsLng, b.gpsUpdatedAt);
+                            return;
+                        }
+                    }
+                    updateGpsMapFrame(b.gpsLat || -6.9932, b.gpsLng || 110.4203, b.gpsUpdatedAt);
+                }).catch(() => updateGpsMapFrame(b.gpsLat || -6.9932, b.gpsLng || 110.4203, b.gpsUpdatedAt));
             } else {
-                updateGpsMapFrame(-6.9932 + (Math.random() - 0.5) * 0.008, 110.4203 + (Math.random() - 0.5) * 0.008);
+                updateGpsMapFrame(b.gpsLat || -6.9932, b.gpsLng || 110.4203, b.gpsUpdatedAt);
+            }
+        }
+
+        function syncRenterGpsToActiveBookings() {
+            if (!isLoggedIn || !currentUser || !navigator.geolocation) return;
+            const myActive = bookingHistory.filter(b =>
+                (b.status === 'ongoing' || b.status === 'active' || b.status === 'paid') &&
+                ((b.userId && b.userId === currentUser.uid) || (b.renterPhone && currentUser.phone && b.renterPhone === currentUser.phone))
+            );
+            if (myActive.length === 0) return;
+            navigator.geolocation.getCurrentPosition(pos => {
+                const lat = pos.coords.latitude;
+                const lng = pos.coords.longitude;
+                const updatedAt = new Date().toLocaleTimeString('id-ID');
+                myActive.forEach(b => {
+                    b.gpsLat = lat;
+                    b.gpsLng = lng;
+                    b.gpsUpdatedAt = updatedAt;
+                    if (firebaseReady && fbDb && b.id) {
+                        fbDb.collection('bookings').doc(b.id).set({ gpsLat: lat, gpsLng: lng, gpsUpdatedAt: updatedAt }, { merge: true }).catch(() => {});
+                    }
+                });
+                try { localStorage.setItem('anterin_bookings', JSON.stringify(bookingHistory)); } catch (e) {}
+            }, () => {}, { enableHighAccuracy: true, timeout: 8000 });
+        }
+
+        function autoPromoteActiveBookings() {
+            const now = new Date();
+            let changed = false;
+            bookingHistory.forEach(b => {
+                if ((b.status || 'paid') === 'paid' && b.startDate) {
+                    const startDt = new Date(b.startDate);
+                    if (!isNaN(startDt.getTime()) && now >= startDt) {
+                        b.status = 'ongoing';
+                        changed = true;
+                        if (firebaseReady && fbDb && b.id) {
+                            fbDb.collection('bookings').doc(b.id).set({ status: 'ongoing' }, { merge: true }).catch(() => {});
+                        }
+                    }
+                }
+            });
+            if (changed) {
+                try { localStorage.setItem('anterin_bookings', JSON.stringify(bookingHistory)); } catch (e) {}
             }
         }
 
@@ -6154,6 +6214,7 @@
 
         function renderMitraBookings() {
             startMitraDeviceClock();
+            autoPromoteActiveBookings();
             const el = document.getElementById('mitraBookingsList');
             if (!el) return;
 
