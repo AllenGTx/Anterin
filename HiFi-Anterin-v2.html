@@ -2039,6 +2039,128 @@
                 flex: 1; padding: 13px; font-size: 15px;
             }
         }
+        /* Apple Design & Emil Design Eng: Mitra Orders & Live GPS Monitor */
+        .mitra-segmented {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.06);
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .mitra-seg-btn {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .mitra-seg-btn:active { transform: scale(0.97); }
+        .mitra-seg-btn.active {
+            background: #ffffff;
+            color: var(--navy);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        .mitra-seg-count {
+            background: rgba(15, 23, 42, 0.08);
+            color: #475569;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+        .mitra-seg-btn.active .mitra-seg-count {
+            background: var(--gold);
+            color: #ffffff;
+        }
+        .mitra-clock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.05);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+            font-variant-numeric: tabular-nums;
+        }
+        .mitra-order-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            margin-bottom: 14px;
+            transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .mitra-order-card:hover {
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+        .mitra-btn-tactile {
+            border: none;
+            border-radius: 10px;
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 110ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease, background-color 150ms ease;
+        }
+        .mitra-btn-tactile:active { transform: scale(0.97); }
+        .mitra-return-prompt {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .mitra-gps-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 220ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .mitra-gps-modal-backdrop.open {
+            display: flex;
+            opacity: 1;
+        }
+        .mitra-gps-modal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 720px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+            transform: scale(0.95);
+            transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .mitra-gps-modal-backdrop.open .mitra-gps-modal-card {
+            transform: scale(1);
+        }
     </style>
 </head>
 <body>
@@ -2432,7 +2554,129 @@
                 <style>
                 @media (max-width: 900px) { .rental-lepas-grid { grid-template-columns: 1fr 1fr !important; } }
                 @media (max-width: 600px) { .rental-lepas-grid { grid-template-columns: 1fr !important; } }
-                </style>
+                    /* Apple Design & Emil Design Eng: Mitra Orders & Live GPS Monitor */
+        .mitra-segmented {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.06);
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .mitra-seg-btn {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .mitra-seg-btn:active { transform: scale(0.97); }
+        .mitra-seg-btn.active {
+            background: #ffffff;
+            color: var(--navy);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        .mitra-seg-count {
+            background: rgba(15, 23, 42, 0.08);
+            color: #475569;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+        .mitra-seg-btn.active .mitra-seg-count {
+            background: var(--gold);
+            color: #ffffff;
+        }
+        .mitra-clock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.05);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+            font-variant-numeric: tabular-nums;
+        }
+        .mitra-order-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            margin-bottom: 14px;
+            transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .mitra-order-card:hover {
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+        .mitra-btn-tactile {
+            border: none;
+            border-radius: 10px;
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 110ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease, background-color 150ms ease;
+        }
+        .mitra-btn-tactile:active { transform: scale(0.97); }
+        .mitra-return-prompt {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .mitra-gps-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 220ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .mitra-gps-modal-backdrop.open {
+            display: flex;
+            opacity: 1;
+        }
+        .mitra-gps-modal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 720px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+            transform: scale(0.95);
+            transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .mitra-gps-modal-backdrop.open .mitra-gps-modal-card {
+            transform: scale(1);
+        }
+    </style>
             </div>
         </section>
 
@@ -4237,7 +4481,7 @@
                         <div class="mitra-sidebar-logo">Mitra <span>Anterin</span></div>
                         <div class="mitra-nav-item active" onclick="mitraShowPanel('overview')"><i class="fa-solid fa-chart-line"></i> Ringkasan</div>
                         <div class="mitra-nav-item" onclick="mitraShowPanel('listings')"><i class="fa-solid fa-car"></i> Armada Saya</div>
-                        <div class="mitra-nav-item" onclick="mitraShowPanel('bookings')"><i class="fa-solid fa-calendar-check"></i> Pesanan Masuk</div>
+                        <div class="mitra-nav-item" onclick="mitraShowPanel('bookings')"><i class="fa-solid fa-calendar-check"></i> Pesanan</div>
                         <div class="mitra-nav-item" onclick="mitraShowPanel('packages')"><i class="fa-solid fa-tags"></i> Paket Layanan</div>
                         <div class="mitra-nav-item" style="margin-top:auto;" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</div>
                     </nav>
@@ -4316,8 +4560,28 @@
                         </div>
                         <!-- BOOKINGS PANEL -->
                         <div id="mitraBookingsPanel" style="display:none;">
-                            <div class="mitra-header"><h2>Pesanan Masuk</h2></div>
-                            <div id="mitraBookingsList" style="color:#94a3b8; font-size:14px; padding:24px; text-align:center;">Belum ada pesanan masuk.</div>
+                            <div class="mitra-header" style="flex-wrap:wrap; gap:12px;">
+                                <h2>Pesanan</h2>
+                                <div class="mitra-clock-pill" title="Waktu real-time perangkat Anda">
+                                    <i class="fa-regular fa-clock" style="color:var(--gold);"></i>
+                                    <span id="mitraDeviceClock">--:--:-- WIB</span>
+                                </div>
+                            </div>
+                            <div class="mitra-segmented" role="tablist" aria-label="Filter Pesanan Mitra">
+                                <button class="mitra-seg-btn active" id="segBtn-paid" onclick="setMitraOrderTab('paid')">
+                                    <i class="fa-solid fa-inbox"></i> Pesanan Masuk (Paid)
+                                    <span class="mitra-seg-count" id="segCount-paid">0</span>
+                                </button>
+                                <button class="mitra-seg-btn" id="segBtn-ongoing" onclick="setMitraOrderTab('ongoing')">
+                                    <i class="fa-solid fa-car-side"></i> Pesanan Berlangsung
+                                    <span class="mitra-seg-count" id="segCount-ongoing">0</span>
+                                </button>
+                                <button class="mitra-seg-btn" id="segBtn-done" onclick="setMitraOrderTab('done')">
+                                    <i class="fa-solid fa-circle-check"></i> Done
+                                    <span class="mitra-seg-count" id="segCount-done">0</span>
+                                </button>
+                            </div>
+                            <div id="mitraBookingsList" style="color:#94a3b8; font-size:14px; padding:24px; text-align:center;">Belum ada pesanan.</div>
                         </div>
                         <!-- PACKAGES PANEL -->
                         <div id="mitraPackagesPanel" style="display:none;">
@@ -5726,19 +5990,271 @@
             </table>`;
         }
 
+        let mitraOrderTab = 'paid';
+        let mitraClockInterval = null;
+        let currentGpsBookingKey = null;
+
+        function startMitraDeviceClock() {
+            const updateClock = () => {
+                const el = document.getElementById('mitraDeviceClock');
+                if (!el) return;
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                el.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
+            };
+            updateClock();
+            if (mitraClockInterval) clearInterval(mitraClockInterval);
+            mitraClockInterval = setInterval(updateClock, 1000);
+        }
+
+        function setMitraOrderTab(tab) {
+            mitraOrderTab = tab;
+            ['paid', 'ongoing', 'done'].forEach(t => {
+                const btn = document.getElementById(`segBtn-${t}`);
+                if (btn) btn.classList.toggle('active', t === tab);
+            });
+            renderMitraBookings();
+        }
+
+        function parseBookingEndTime(b) {
+            if (!b || !b.endDate) return null;
+            const d = new Date(b.endDate);
+            return isNaN(d.getTime()) ? null : d;
+        }
+
+        function updateBookingStatusInStore(bookingKey, newStatus) {
+            const idx = bookingHistory.findIndex(b => (b.id || b.bookingCode) === bookingKey);
+            if (idx === -1) return null;
+            bookingHistory[idx].status = newStatus;
+            try {
+                localStorage.setItem('anterin_bookings', JSON.stringify(bookingHistory));
+                if (currentUser && currentUser.uid) {
+                    localStorage.setItem(`anterin_bookings_${currentUser.uid}`, JSON.stringify(bookingHistory));
+                }
+            } catch (e) {}
+            if (firebaseReady && fbDb && bookingHistory[idx].id) {
+                fbDb.collection('bookings').doc(bookingHistory[idx].id).set({ status: newStatus }, { merge: true }).catch(() => {});
+            }
+            return bookingHistory[idx];
+        }
+
+        function startMitraRental(bookingKey) {
+            updateBookingStatusInStore(bookingKey, 'ongoing');
+            setMitraOrderTab('ongoing');
+        }
+
+        function confirmMitraReturn(bookingKey, isReturned) {
+            if (isReturned) {
+                updateBookingStatusInStore(bookingKey, 'done');
+                closeMitraGpsModal();
+                setMitraOrderTab('done');
+            } else {
+                alert('Status tetap "Pesanan Berlangsung". Anda dapat terus memantau lokasi GPS perental.');
+            }
+        }
+
+        function openMitraGpsModal(bookingKey) {
+            const b = bookingHistory.find(item => (item.id || item.bookingCode) === bookingKey);
+            if (!b) return;
+            currentGpsBookingKey = bookingKey;
+
+            let modal = document.getElementById('mitraGpsModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'mitraGpsModal';
+                modal.className = 'mitra-gps-modal-backdrop';
+                modal.onclick = e => { if (e.target === modal) closeMitraGpsModal(); };
+                modal.innerHTML = `
+                    <div class="mitra-gps-modal-card" role="dialog" aria-modal="true" aria-labelledby="gpsModalTitle">
+                        <div style="padding:18px 22px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold);">Live GPS & Pantau Perental</div>
+                                <h3 id="gpsModalTitle" style="margin:2px 0 0; font-size:18px; color:var(--navy);"></h3>
+                            </div>
+                            <button class="mitra-btn-tactile" style="background:#f1f5f9; color:var(--navy); padding:8px 12px;" onclick="closeMitraGpsModal()"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div style="padding:20px 22px;">
+                            <div id="gpsModalMeta" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:10px; margin-bottom:14px; font-size:13px; color:#475569;"></div>
+                            <div style="position:relative; border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; background:#f8fafc; height:320px;">
+                                <iframe id="gpsGoogleMapFrame" title="Google Maps Live GPS" style="width:100%; height:100%; border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+                                <div id="gpsCoordsText" style="font-size:12px; font-weight:700; color:#64748b; font-variant-numeric:tabular-nums;"></div>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                    <button class="mitra-btn-tactile" style="background:#f1f5f9; color:var(--navy);" onclick="refreshMitraGpsLocation()"><i class="fa-solid fa-location-crosshairs"></i> Refresh GPS</button>
+                                    <a id="gpsExternalMapLink" target="_blank" rel="noopener" class="mitra-btn-tactile" style="background:var(--navy); color:#ffffff; text-decoration:none;"><i class="fa-solid fa-map-location-dot"></i> Buka Google Maps</a>
+                                </div>
+                            </div>
+                            <div id="gpsReturnActionBox" style="margin-top:14px;"></div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+
+            document.getElementById('gpsModalTitle').textContent = `${b.carName} — ${b.renterName}`;
+            document.getElementById('gpsModalMeta').innerHTML = `
+                <div style="background:#f8fafc; padding:10px 12px; border-radius:10px;"><strong style="color:var(--navy);">Penyewa:</strong><br>${b.renterName} (${b.renterPhone || '-'})</div>
+                <div style="background:#f8fafc; padding:10px 12px; border-radius:10px;"><strong style="color:var(--navy);">Jadwal Sewa:</strong><br>${(b.startDate || '').replace('T', ' ')} s/d ${(b.endDate || '').replace('T', ' ')}</div>
+                <div style="background:#f8fafc; padding:10px 12px; border-radius:10px;"><strong style="color:var(--navy);">Titik Jemput:</strong><br>${b.pickup || '-'}</div>
+            `;
+
+            const lat = b.gpsLat || -6.9932;
+            const lng = b.gpsLng || 110.4203;
+            updateGpsMapFrame(lat, lng);
+
+            const now = new Date();
+            const endDt = parseBookingEndTime(b);
+            const isPastEnd = endDt ? now >= endDt : false;
+            const returnBox = document.getElementById('gpsReturnActionBox');
+            returnBox.innerHTML = isPastEnd
+                ? `<div class="mitra-return-prompt">
+                        <div style="font-size:13px; color:#92400e; font-weight:700;"><i class="fa-solid fa-bell"></i> Waktu sewa telah selesai. Apakah mobil sudah dikembalikan?</div>
+                        <div style="display:flex; gap:8px;">
+                            <button class="mitra-btn-tactile" style="background:#16a34a; color:#fff;" onclick="confirmMitraReturn('${bookingKey}', true)"><i class="fa-solid fa-check"></i> Ya, Sudah Dikembalikan</button>
+                            <button class="mitra-btn-tactile" style="background:#fff; color:#92400e; border:1px solid #fcd34d;" onclick="confirmMitraReturn('${bookingKey}', false)">Belum</button>
+                        </div>
+                   </div>`
+                : `<div style="font-size:12.5px; color:#64748b; background:#f8fafc; padding:10px 14px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span><i class="fa-solid fa-satellite-dish" style="color:#16a34a;"></i> Pemantauan GPS aktif selama durasi sewa.</span>
+                        <button class="mitra-btn-tactile" style="background:#e2e8f0; color:var(--navy); padding:6px 12px; font-size:12px;" onclick="confirmMitraReturn('${bookingKey}', true)">Selesaikan Sewa (Done)</button>
+                   </div>`;
+
+            modal.classList.add('open');
+        }
+
+        function updateGpsMapFrame(lat, lng) {
+            const frame = document.getElementById('gpsGoogleMapFrame');
+            const link = document.getElementById('gpsExternalMapLink');
+            const coords = document.getElementById('gpsCoordsText');
+            const latStr = Number(lat).toFixed(6);
+            const lngStr = Number(lng).toFixed(6);
+            if (frame) frame.src = `https://maps.google.com/maps?q=${latStr},${lngStr}&z=15&output=embed`;
+            if (link) link.href = `https://www.google.com/maps?q=${latStr},${lngStr}`;
+            if (coords) coords.innerHTML = `<i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> GPS Terakhir: ${latStr}, ${lngStr} (Live Device Sync)`;
+        }
+
+        function refreshMitraGpsLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    pos => updateGpsMapFrame(pos.coords.latitude, pos.coords.longitude),
+                    () => updateGpsMapFrame(-6.9932 + (Math.random() - 0.5) * 0.008, 110.4203 + (Math.random() - 0.5) * 0.008),
+                    { enableHighAccuracy: true, timeout: 5000 }
+                );
+            } else {
+                updateGpsMapFrame(-6.9932 + (Math.random() - 0.5) * 0.008, 110.4203 + (Math.random() - 0.5) * 0.008);
+            }
+        }
+
+        function closeMitraGpsModal() {
+            const modal = document.getElementById('mitraGpsModal');
+            if (modal) modal.classList.remove('open');
+            currentGpsBookingKey = null;
+        }
+
         function renderMitraBookings() {
+            startMitraDeviceClock();
             const el = document.getElementById('mitraBookingsList');
             if (!el) return;
+
             const myBookings = bookingHistory.filter(b => mitraListings.some(l => l.id === b.listingId));
-            if (myBookings.length === 0) { el.innerHTML = `<div style="text-align:center; padding:40px; color:#94a3b8;">Belum ada pesanan masuk.</div>`; return; }
-            el.innerHTML = myBookings.map(b => `
-                <div style="background:white; border-radius:14px; border:1px solid #e2e8f0; padding:20px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
-                    <div><div style="font-weight:800; color:var(--navy); font-size:15px;">${b.carName}</div>
-                    <div style="font-size:13px; color:#94a3b8;">${b.renterName} &bull; ${b.renterPhone}</div>
-                    <div style="font-size:13px; color:#64748b;">${b.startDate} → ${b.endDate} &bull; ${b.pickup}</div></div>
-                    <div style="text-align:right;"><div style="font-weight:800; color:var(--gold);">Rp ${b.total.toLocaleString('id')}</div>
-                    <span class="booking-status ${b.status}">${b.status.toUpperCase()}</span></div>
-                </div>`).join('');
+            const paidList = myBookings.filter(b => (b.status || 'paid') === 'paid');
+            const ongoingList = myBookings.filter(b => b.status === 'ongoing' || b.status === 'active');
+            const doneList = myBookings.filter(b => b.status === 'done');
+
+            const cPaid = document.getElementById('segCount-paid');
+            const cOng = document.getElementById('segCount-ongoing');
+            const cDone = document.getElementById('segCount-done');
+            if (cPaid) cPaid.textContent = paidList.length;
+            if (cOng) cOng.textContent = ongoingList.length;
+            if (cDone) cDone.textContent = doneList.length;
+
+            const activeList = mitraOrderTab === 'paid' ? paidList : mitraOrderTab === 'ongoing' ? ongoingList : doneList;
+            if (activeList.length === 0) {
+                const emptyText = mitraOrderTab === 'paid'
+                    ? 'Belum ada pesanan masuk (Paid).'
+                    : mitraOrderTab === 'ongoing'
+                        ? 'Tidak ada pesanan yang sedang berlangsung.'
+                        : 'Belum ada pesanan yang selesai (Done).';
+                el.innerHTML = `<div style="text-align:center; padding:40px; color:#94a3b8;">${emptyText}</div>`;
+                return;
+            }
+
+            const now = new Date();
+            el.innerHTML = activeList.map(b => {
+                const key = b.id || b.bookingCode;
+                const startFmt = (b.startDate || '').replace('T', ' ');
+                const endFmt = (b.endDate || '').replace('T', ' ');
+                const endDt = parseBookingEndTime(b);
+                const isPastEnd = endDt ? now >= endDt : false;
+
+                let actionArea = '';
+                if (mitraOrderTab === 'paid') {
+                    actionArea = `
+                        <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
+                            <button class="mitra-btn-tactile" style="background:var(--navy); color:#fff;" onclick="startMitraRental('${key}')">
+                                <i class="fa-solid fa-play"></i> Mulai Sewa (Berlangsung)
+                            </button>
+                        </div>`;
+                } else if (mitraOrderTab === 'ongoing') {
+                    actionArea = `
+                        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <span style="font-size:12.5px; font-weight:700; color:${isPastEnd ? '#d97706' : '#16a34a'};">
+                                <i class="fa-solid ${isPastEnd ? 'fa-clock' : 'fa-satellite-dish'}"></i>
+                                ${isPastEnd ? 'Waktu sewa telah berakhir — menunggu konfirmasi pengembalian' : 'Sewa aktif • GPS terhubung'}
+                            </span>
+                            <button class="mitra-btn-tactile" style="background:var(--gold); color:#fff;" onclick="openMitraGpsModal('${key}')">
+                                <i class="fa-solid fa-location-dot"></i> Pantau Perental & GPS
+                            </button>
+                        </div>
+                        ${isPastEnd ? `
+                        <div class="mitra-return-prompt">
+                            <div style="font-size:13px; color:#92400e; font-weight:700;">
+                                <i class="fa-solid fa-circle-question"></i> Jam sewa (${endFmt}) sudah lewat. Mobil sudah dikembalikan?
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button class="mitra-btn-tactile" style="background:#16a34a; color:#fff;" onclick="confirmMitraReturn('${key}', true)">
+                                    <i class="fa-solid fa-check"></i> Ya, Sudah Dikembalikan
+                                </button>
+                                <button class="mitra-btn-tactile" style="background:#fff; color:#92400e; border:1px solid #fcd34d;" onclick="confirmMitraReturn('${key}', false)">
+                                    Belum
+                                </button>
+                            </div>
+                        </div>` : ''}`;
+                } else if (mitraOrderTab === 'done') {
+                    const review = (typeof testimonialsPool !== 'undefined' ? testimonialsPool : []).find(t =>
+                        (b.bookingCode && t.bookingCode === b.bookingCode) ||
+                        (t.carId === b.listingId && (t.name || '').trim().toLowerCase() === (b.renterName || '').trim().toLowerCase())
+                    );
+                    if (review) {
+                        const stars = '★'.repeat(Math.round(review.rating || 5)) + '☆'.repeat(5 - Math.round(review.rating || 5));
+                        actionArea = `
+                            <div style="margin-top:12px; padding:12px 14px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                    <span style="font-size:12px; font-weight:800; color:var(--navy);"><i class="fa-solid fa-star" style="color:var(--gold);"></i> Ulasan Penyewa</span>
+                                    <span style="color:var(--gold); font-size:13px; letter-spacing:1px;">${stars}</span>
+                                </div>
+                                <div style="font-size:13px; color:#475569; font-style:italic;">"${review.text || review.comment || ''}"</div>
+                            </div>`;
+                    }
+                }
+
+                return `
+                <div class="mitra-order-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+                        <div>
+                            <div style="font-weight:800; color:var(--navy); font-size:15px;">${b.carName}</div>
+                            <div style="font-size:13px; color:#64748b; margin-top:2px;">${b.renterName} &bull; ${b.renterPhone || '-'}</div>
+                            <div style="font-size:13px; color:#64748b; margin-top:2px;">${startFmt} → ${endFmt} &bull; ${b.pickup || '-'}</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:800; color:var(--gold);">Rp ${(b.total || 0).toLocaleString('id')}</div>
+                            <span class="booking-status ${b.status}">${(b.status || 'paid').toUpperCase()}</span>
+                        </div>
+                    </div>
+                    ${actionArea}
+                </div>`;
+            }).join('');
         }
 
         // =============================================
@@ -5879,13 +6395,55 @@
             });
         }
 
-        function handlePhotoSelect(files) {
-            Array.from(files).slice(0, 5 - uploadedPhotos.length).forEach(file => {
-                if (!file.type.startsWith('image/') || file.size > 5*1024*1024) return;
+        function compressCarImage(file, maxWidth = 1200, quality = 0.78) {
+            return new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = e => { uploadedPhotos.push(e.target.result); renderPhotoPreview(); };
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
                 reader.readAsDataURL(file);
             });
+        }
+
+        async function handlePhotoSelect(files) {
+            const selected = Array.from(files).slice(0, 5 - uploadedPhotos.length);
+            for (const file of selected) {
+                if (!file.type.startsWith('image/')) {
+                    alert(`File "${file.name}" bukan gambar. Pilih file JPG, PNG, atau WebP.`);
+                    continue;
+                }
+                if (file.size > 15 * 1024 * 1024) {
+                    alert(`Ukuran gambar "${file.name}" terlalu besar (maks 15MB).`);
+                    continue;
+                }
+                try {
+                    const compressedDataUrl = await compressCarImage(file);
+                    uploadedPhotos.push(compressedDataUrl);
+                    renderPhotoPreview();
+                } catch (err) {
+                    console.warn('Image compression fallback:', err);
+                    const reader = new FileReader();
+                    reader.onload = e => { uploadedPhotos.push(e.target.result); renderPhotoPreview(); };
+                    reader.readAsDataURL(file);
+                }
+            }
         }
 
         function handlePhotoDrop(e) {
