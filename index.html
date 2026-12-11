@@ -5936,11 +5936,20 @@
             const el = document.getElementById('mitraGreeting');
             if (el) el.textContent = `Selamat datang, ${currentUser.businessName || currentUser.first}!`;
             mitraListings = getMyMitraListings();
+            const myBizLower = (currentUser.businessName || '').trim().toLowerCase();
+            const myBookings = bookingHistory.filter(b =>
+                mitraListings.some(l => l.id === b.listingId || l.id === b.carId) ||
+                (myBizLower && (b.partnerName || '').trim().toLowerCase() === myBizLower)
+            );
+            const validStatuses = ['paid', 'ongoing', 'active', 'done'];
+            const activeCount = myBookings.filter(b => ['paid', 'ongoing', 'active'].includes(b.status)).length;
+            const doneCount = myBookings.filter(b => b.status === 'done').length;
+            const earn = myBookings.filter(b => validStatuses.includes(b.status)).reduce((s, b) => s + (Number(b.total) || 0), 0);
+
             const statListings = document.getElementById('statTotalListings');
             if (statListings) statListings.textContent = mitraListings.length;
             const statActive = document.getElementById('statActiveBookings');
-            if (statActive) statActive.textContent = bookingHistory.filter(b => b.status === 'paid').length;
-            const earn = bookingHistory.filter(b => b.status === 'paid').reduce((s,b) => s + b.total, 0);
+            if (statActive) statActive.textContent = activeCount;
             const statEarn = document.getElementById('statEarnings');
             if (statEarn) statEarn.innerHTML = `Rp <span style="font-size:18px;">${earn.toLocaleString('id')}</span>`;
 
@@ -5948,14 +5957,12 @@
             const aiEl = document.getElementById('mitraAiSummaryText');
             if (aiEl) {
                 const totalFleet = mitraListings.length;
-                const activeOrders = bookingHistory.filter(b => mitraListings.some(l => l.id === b.listingId)).length;
-                const rev = bookingHistory.filter(b => mitraListings.some(l => l.id === b.listingId) && b.status === 'paid').reduce((s,b) => s + b.total, 0);
                 
                 let summary = `Halo <strong>${currentUser.businessName || currentUser.first}</strong>! `;
                 if (totalFleet === 0) {
                     summary += `Anda belum memiliki armada terdaftar. Daftarkan armada perdana Anda untuk mulai menjangkau ribuan calon penyewa di Semarang. Rekomendasi AI: Toyota Innova Reborn & Zenix saat ini memiliki permintaan tertinggi!`;
                 } else {
-                    summary += `Saat ini Anda mengelola <strong>${totalFleet} unit armada aktif</strong> dengan <strong>${activeOrders} pesanan selesai</strong> menghasilkan total omset <strong>Rp ${rev.toLocaleString('id')}</strong>. `;
+                    summary += `Saat ini Anda mengelola <strong>${totalFleet} unit armada aktif</strong> dengan <strong>${doneCount} pesanan selesai</strong> (${activeCount} aktif) menghasilkan total omset <strong>Rp ${earn.toLocaleString('id')}</strong>. `;
                     summary += `Tingkat okupansi armada Anda stabil. Saran optimasi: Pertahankan responsivitas supir dan pastikan ketersediaan unit di akhir pekan untuk memaksimalkan konversi booking hingga +35%.`;
                 }
                 aiEl.innerHTML = summary;
