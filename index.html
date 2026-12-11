@@ -6225,7 +6225,11 @@
             const el = document.getElementById('mitraBookingsList');
             if (!el) return;
 
-            const myBookings = bookingHistory.filter(b => mitraListings.some(l => l.id === b.listingId));
+            const myBizLower = (currentUser?.businessName || '').trim().toLowerCase();
+            const myBookings = bookingHistory.filter(b =>
+                mitraListings.some(l => l.id === b.listingId || l.id === b.carId) ||
+                (myBizLower && (b.partnerName || '').trim().toLowerCase() === myBizLower)
+            );
             const paidList = myBookings.filter(b => (b.status || 'paid') === 'paid');
             const ongoingList = myBookings.filter(b => b.status === 'ongoing' || b.status === 'active');
             const doneList = myBookings.filter(b => b.status === 'done');
